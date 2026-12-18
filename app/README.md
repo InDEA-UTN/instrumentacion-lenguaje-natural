@@ -19,3 +19,19 @@ con confirmación y aclaración.
 4. **Pedir confirmación** cuando la acción está marcada como sensible o cuando la confianza está
    por debajo del umbral.
 5. **Repreguntar** cuando falta un dato, sin perder lo que ya se entendió del pedido.
+
+## Por qué mostrar la transcripción
+
+Es la única forma de que el usuario pueda distinguir un error de transcripción de un error de
+interpretación. Si el sistema falla y solo muestra el resultado, el usuario no tiene manera de
+saber si le entendió mal las palabras o entendió mal el pedido, y por lo tanto no sabe si repetir
+más claro o decirlo de otra forma.
+
+## Decisiones abiertas
+
+| Decisión | Alternativas |
+|---|---|
+| Transporte (D4) | Archivo completo por HTTP al terminar de hablar, o transmisión por WebSocket durante la grabación. |
+| Tecnología | Android nativo (Kotlin) o un entorno multiplataforma. Se define al arrancar la fase 1. |
+| Formato y frecuencia de muestreo del audio | Los que requiera el motor de ASR elegido en D2. |
+| Descubrimiento del servidor | Dirección fija configurable, o descubrimiento en la red del laboratorio. |
